@@ -28,5 +28,6 @@ Thumbs.db
 *.log
 
 # Fichiers de configuration locale (secrets)
-.envcatalogue.json
+catalogue.json
 
+.env

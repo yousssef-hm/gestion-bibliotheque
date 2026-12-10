@@ -29,7 +29,13 @@ class Bibliotheque:
         return [l for l in self._livres if mot in l.titre.lower()]
 
     def nombre_disponibles(self):
-        return sum(1 for l in self._livres if l.disponible)
+        return len(self.livres_disponibles())
+
+    def nombre_empruntes(self):
+        return len(self._livres) - self.nombre_disponibles() 
+
+    def livres_disponibles(self):
+        return [l for l in self._livres if l.disponible]
 
     def trier_par_titre(self, inverse=False):
         return sorted(self._livres, key=lambda l: l.titre, reverse=inverse)
