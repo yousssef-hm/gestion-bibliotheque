@@ -86,3 +86,11 @@ def test_nombre_empruntes(biblio):
     assert biblio.nombre_empruntes() == 0
     biblio.rechercher_par_isbn("978-2-07-036822-8").emprunter()
     assert biblio.nombre_empruntes() == 1
+
+
+def test_livres_disponibles(biblio):
+    assert len(biblio.livres_disponibles()) == 3
+    biblio.rechercher_par_isbn("978-2-07-036822-8").emprunter()
+    disponibles = biblio.livres_disponibles()
+    assert len(disponibles) == 2
+    assert all(l.disponible for l in disponibles)
